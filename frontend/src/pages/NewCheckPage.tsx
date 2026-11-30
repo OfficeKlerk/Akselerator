@@ -9,6 +9,7 @@ import { useCreateCheck } from '@/api/checks'
 import { fetchParcelAtPoint, useParcel } from '@/api/parcels'
 import type { Parcel, Purpose } from '@/api/types'
 import { ParcelMap } from '@/components/ParcelMap'
+import { AddressSearch } from '@/components/AddressSearch'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Field, FieldDescription, FieldError, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'
@@ -119,6 +120,11 @@ export function NewCheckPage() {
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-8 rounded-2xl border bg-card p-5 sm:p-6">
+          <AddressSearch disabled={createCheck.isPending} onChoose={number => {
+            setValue('cadastral_number', number)
+            setValue('purpose', 'warehouse')
+            createCheck.mutate({ cadastral_number: number, purpose: 'warehouse' }, { onSuccess: ({ id }) => navigate(`/checks/${id}`) })
+          }} />
           {/* Шаг 1 — участок */}
           <section aria-labelledby="step-parcel" className="space-y-4">
             <h2 id="step-parcel" className="flex items-center gap-3 text-xl font-semibold">

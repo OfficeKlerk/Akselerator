@@ -1,12 +1,14 @@
 import re
+import zipfile
+from urllib.parse import quote
 from contextlib import asynccontextmanager
-from typing import Literal
+from typing import Literal, Annotated
 
-from fastapi import APIRouter, FastAPI, HTTPException, Query, Response
+from fastapi import APIRouter, FastAPI, HTTPException, Query, Response, UploadFile, File
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
-from . import auth, nspd, official
+from . import auth, nspd, official, evidence, extracts, gar, check_storage
 from .auth import CurrentUser, Db
 from .db import Check, init_db
 from .pipeline import run_check
@@ -18,6 +20,7 @@ CADASTRAL = r"^\d{2}:\d{2}:\d{6,7}:\d{1,7}$"
 class CheckIn(BaseModel):
     cadastral_number: str = Field(pattern=CADASTRAL)
     purpose: Literal["warehouse", "izhs", "mkd"]
+    freshness_days: dict[str, Annotated[int, Field(strict=True, ge=0, le=3650)]] = Field(default_factory=dict)
 
 
 def _summary(c: Check) -> dict:
@@ -42,6 +45,17 @@ def _own_check(db, user, check_id: str) -> Check:
 
 api = APIRouter(prefix="/api")
 api.include_router(auth.router)
+
+
+@api.get('/parcels/search')
+def address_search(user: CurrentUser, db: Db, address: str = Query(min_length=3, max_length=250)):
+    try:
+        candidates = gar.search(db, address)
+    except (gar.SQLAlchemyError, ValueError):
+        return dict(candidates=[], truncated=False, message='Источник ГАР недоступен. Введите кадастровый номер.')
+    return dict(candidates=candidates, truncated=len(candidates) > 50,
+        message='Выберите участок или уточните адрес.' if candidates else
+        'В загруженных сведениях ГАР не удалось подтвердить связь адреса с участком. Введите кадастровый номер.')
 
 
 @api.get("/parcels")
@@ -74,8 +88,14 @@ def list_checks(user: CurrentUser, db: Db):
 def create_check(body: CheckIn, user: CurrentUser, db: Db):
     if body.purpose == 'warehouse' and not body.cadastral_number.startswith('77:'):
         raise HTTPException(422, 'Пилот для отдельного склада доступен только в Москве (77:).')
-    check = Check(user_id=user.id, **body.model_dump())
+    policy = evidence.default_policy()
+    if any(k not in policy or isinstance(v, bool) or not 0 <= v <= 3650 for k, v in body.freshness_days.items()):
+        raise HTTPException(422, 'Для известных проверок свежесть задаётся числом дней от 0 до 3650.')
+    policy.update(body.freshness_days)
+    check = Check(user_id=user.id, **body.model_dump(exclude={'freshness_days'}))
     db.add(check)
+    db.flush()
+    check_storage.set_context(check, dict(freshness_days=policy, documents=[], observations=[]))
     db.commit()
     try:
         run_check.delay(check.id)
@@ -94,14 +114,71 @@ def get_check(check_id: str, user: CurrentUser, db: Db):
         **_summary(check),
         "stage_message": check.stage_message,
         "error": check.error,
-        "report": check.report,
+        "report": {k: v for k, v in check.report.items() if k != '_check_context'} if check.report and 'parcel' in check.report else None,
+        "next_action": check.report.get('next_action') if check.report else None,
+        "documents": check_storage.context(check)['documents'],
     }
+
+
+@api.post('/checks/{check_id}/documents')
+def upload_document(check_id: str, user: CurrentUser, db: Db, file: UploadFile = File(...)):
+    check = _own_check(db, user, check_id)
+    if check.purpose != 'warehouse' or not check.cadastral_number.startswith('77:'):
+        raise HTTPException(422, 'Загрузка доступна для московского пилота «склад».')
+    if check.status != 'done':
+        raise HTTPException(409, 'Дождитесь предварительного отчёта.')
+    raw = file.file.read(extracts.MAX_FILE_BYTES + 1)
+    file.file.close()
+    if len(raw) > extracts.MAX_FILE_BYTES:
+        raise HTTPException(413, 'Максимальный размер ZIP/XML — 32 МБ.')
+    created_document = None
+    try:
+        # Serialize uploads/recomputation against this check on PostgreSQL.
+        db.scalar(select(Check).where(Check.id == check_id).with_for_update())
+        previous = {d['id'] for d in check_storage.context(check)['documents']}
+        document = extracts.ingest(db, check, raw, file.filename)
+        if document['id'] not in previous:
+            created_document = document['id']
+        report = official.build_report(db, check.cadastral_number, check.id)
+        check.report, check.overall_level, check.error = report, report['overall_level'], None
+        db.commit()
+    except (ValueError, zipfile.BadZipFile) as exc:
+        db.rollback()
+        if created_document:
+            check_storage.remove_uncommitted(check_id, created_document)
+        raise HTTPException(422, str(exc)) from None
+    except OSError:
+        db.rollback()
+        if created_document:
+            check_storage.remove_uncommitted(check_id, created_document)
+        raise HTTPException(503, 'Хранилище оригиналов недоступно. Прежний отчёт сохранён.') from None
+    except Exception:
+        db.rollback()
+        if created_document:
+            check_storage.remove_uncommitted(check_id, created_document)
+        raise
+    return get_check(check_id, user, db)
+
+
+@api.get('/checks/{check_id}/documents/{document_id}')
+def original_document(check_id: str, document_id: str, user: CurrentUser, db: Db):
+    check = _own_check(db, user, check_id)
+    document = next((d for d in check_storage.context(check)['documents'] if d['id'] == document_id), None)
+    if document is None:
+        raise HTTPException(404, 'Документ не найден')
+    try:
+        content = check_storage.read_original(check_id, document_id)
+    except (OSError, ValueError):
+        raise HTTPException(404, 'Оригинал документа недоступен') from None
+    return Response(content, media_type='application/octet-stream',
+        headers={'Content-Disposition': "attachment; filename=\"egrn-original\"; filename*=UTF-8''" + quote(document['filename'], safe=''),
+                 'Cache-Control': 'private, no-store'})
 
 
 @api.get("/checks/{check_id}/report.pdf")
 def report_pdf(check_id: str, user: CurrentUser, db: Db):
     check = _own_check(db, user, check_id)
-    if check.report is None:
+    if check.report is None or 'parcel' not in check.report:
         raise HTTPException(409, "Отчёт ещё не готов")
     filename = "pravozor-" + re.sub(r"\D", "-", check.cadastral_number) + ".pdf"
     return Response(

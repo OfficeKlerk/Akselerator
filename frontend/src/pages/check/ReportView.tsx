@@ -115,7 +115,7 @@ function ParcelFacts({ report }: { report: Report }) {
       {p.observations && Object.entries(p.observations).map(([field, observations]) => (
         <div key={field} className="mt-3 text-sm">
           {observations.map((o, i) => <p key={i}>
-            {({ cadastral_number: 'Кадастровый номер', area_m2: 'Площадь, м²', land_category: 'Категория земель', permitted_use: 'ВРИ', krt: 'КРТ', warehouse_project_use: 'Склад в проекте' } as Record<string, string>)[field] ?? field}: {o.value === null ? 'нет данных' : typeof o.value === 'object' ? 'Контур сохранён в исходной системе координат' : String(o.value)} — {' '}
+            {({ address: 'Адрес', official_boundary: 'Официальный контур', city_rules: 'ПЗЗ', restrictions: 'Ограничения', krt_stage: 'Стадия КРТ', cadastral_number: 'Кадастровый номер', area_m2: 'Площадь, м²', land_category: 'Категория земель', permitted_use: 'ВРИ', krt: 'КРТ', warehouse_project_use: 'Склад в проекте' } as Record<string, string>)[field] ?? field}: {o.value === null ? 'нет данных' : typeof o.value === 'object' ? 'Структурированные сведения из документа' : String(o.value)} — {' '}
             <a className="underline" href={o.source.url ?? undefined} target="_blank" rel="noreferrer">{o.source.document}</a>, {o.source.date}, {o.source.article}
           </p>)}
         </div>
