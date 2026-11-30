@@ -6,3 +6,10 @@
 .env
 .env.local
 .claude/
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+.npm-cache/
+*.sqlite3

@@ -50,15 +50,17 @@ function Summary({ check, report }: { check: Check; report: Report }) {
     <section aria-labelledby="summary-title" className="rounded-2xl border bg-card p-6 sm:p-8">
       <div className="flex flex-col gap-6 md:flex-row md:items-start">
         <div className="flex min-w-0 flex-1 gap-5">
-          <TrafficLight level={report.overall_level} className="shrink-0 self-start" />
+          {report.verdict !== 'insufficient_data' && <TrafficLight level={report.overall_level} className="shrink-0 self-start" />}
           <div className="min-w-0 flex-1 space-y-3">
             <div className="flex flex-wrap items-center gap-3">
               <h2 id="summary-title" className="text-2xl font-semibold">
                 Итог проверки
               </h2>
-              <RiskBadge level={report.overall_level} className="h-7 px-3 text-sm" />
+              {report.verdict !== 'insufficient_data' && <RiskBadge level={report.overall_level} className="h-7 px-3 text-sm" />}
             </div>
             <p className="max-w-2xl leading-relaxed">{report.summary}</p>
+            {report.verdict_label && <p className="font-semibold">{report.verdict_label}</p>}
+            {report.model_status && <p>Модель ещё не обучена. Предварительный документальный отчёт.</p>}
             <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm" aria-label="Количество рисков по уровням">
               {counts.map(({ level, n }) => {
                 const Icon = RISK_ICONS[level]
@@ -90,11 +92,12 @@ function Summary({ check, report }: { check: Check; report: Report }) {
 function ParcelFacts({ report }: { report: Report }) {
   const p = report.parcel
   const rows: [string, string][] = [
-    ['Адрес', p.address ?? '—'],
-    ['Площадь', formatArea(p.area_m2)],
-    ['Категория земель', p.land_category ?? '—'],
-    ['Вид разрешённого использования', p.permitted_use ?? '—'],
-    ['Кадастровая стоимость', formatRub(p.cadastral_value_rub)],
+    ['Адрес', p.address ?? 'нет данных'],
+    ['Площадь', p.area_m2 === null ? 'нет данных' : formatArea(p.area_m2)],
+    ['Категория земель', p.land_category ?? 'нет данных'],
+    ['Вид разрешённого использования', p.permitted_use ?? 'нет данных'],
+    ['Границы на карте', p.geometry ? 'Загружены' : 'нет данных'],
+    ['Кадастровая стоимость', p.cadastral_value_rub === null ? 'нет данных' : formatRub(p.cadastral_value_rub)],
   ]
   return (
     <section aria-labelledby="parcel-title" className="rounded-2xl border bg-card p-6">
@@ -109,6 +112,14 @@ function ParcelFacts({ report }: { report: Report }) {
           </div>
         ))}
       </dl>
+      {p.observations && Object.entries(p.observations).map(([field, observations]) => (
+        <div key={field} className="mt-3 text-sm">
+          {observations.map((o, i) => <p key={i}>
+            {({ cadastral_number: 'Кадастровый номер', area_m2: 'Площадь, м²', land_category: 'Категория земель', permitted_use: 'ВРИ', krt: 'КРТ', warehouse_project_use: 'Склад в проекте' } as Record<string, string>)[field] ?? field}: {o.value === null ? 'нет данных' : typeof o.value === 'object' ? 'Контур сохранён в исходной системе координат' : String(o.value)} — {' '}
+            <a className="underline" href={o.source.url ?? undefined} target="_blank" rel="noreferrer">{o.source.document}</a>, {o.source.date}, {o.source.article}
+          </p>)}
+        </div>
+      ))}
     </section>
   )
 }
@@ -117,10 +128,12 @@ function ZoneList({
   zones,
   levels,
   onShow,
+  notCalculated,
 }: {
   zones: Zone[]
   levels: Record<string, RiskLevel>
   onShow: (id: string) => void
+  notCalculated?: boolean
 }) {
   return (
     <section aria-labelledby="zones-title" className="rounded-2xl border bg-card p-6">
@@ -128,7 +141,7 @@ function ZoneList({
         Пересечения с зонами
       </h2>
       {zones.length === 0 ? (
-        <p className="mt-3 text-sm text-muted-foreground">Пересечений с зонами не найдено.</p>
+        <p className="mt-3 text-sm text-muted-foreground">{notCalculated ? 'Пересечения не рассчитаны: нужны оба официальных контура и известные системы координат.' : 'Пересечений с зонами не найдено.'}</p>
       ) : (
         <ul className="mt-4 space-y-2">
           {zones.map((z) => {
@@ -239,11 +252,22 @@ export function ReportView({ check, report }: { check: Check; report: Report }) 
   return (
     <div className="space-y-6">
       <Summary check={check} report={report} />
+      {report.requires_review && <section className="rounded-2xl border bg-card p-6">
+        <h2 className="text-xl font-semibold">Нужна дополнительная проверка</h2>
+        <ul className="mt-3 list-disc pl-5">{report.review_questions?.map(q => <li key={q}>{q}</li>)}</ul>
+        <ul className="mt-3 list-disc pl-5">{report.review_reasons?.map(q => <li key={q}>{q}</li>)}</ul>
+      </section>}
+      {report.pluses && <section className="rounded-2xl border bg-card p-6">
+        <h2 className="text-xl font-semibold">Подтверждённые плюсы</h2>
+        {report.pluses.length ? <ul>{report.pluses.map(p => <li key={p}>{p}</li>)}</ul> : <p>Недостаточно сведений для подтверждения преимуществ участка.</p>}
+        <h2 className="mt-4 text-xl font-semibold">Условия принятия решения</h2>
+        <ul className="mt-3 list-disc pl-5">{report.conditions?.map(c => <li key={c}>{c}</li>)}</ul>
+      </section>}
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
         <div className="space-y-6">
           <ParcelFacts report={report} />
-          <ZoneList zones={report.zones} levels={levels} onShow={showZone} />
+          <ZoneList zones={report.zones} levels={levels} onShow={showZone} notCalculated={report.intersection_status === 'not_calculated'} />
         </div>
         <div ref={mapRef} className="space-y-3">
           <ParcelMap
@@ -284,9 +308,9 @@ export function ReportView({ check, report }: { check: Check; report: Report }) 
           Источники данных
         </h2>
         <ul className="mt-3 space-y-1.5 text-sm">
-          {report.data_sources.map((s) => (
-            <li key={s.name} className="flex flex-wrap justify-between gap-x-4">
-              <span>{s.name}</span>
+          {report.data_sources.map((s, i) => (
+            <li key={`${s.name}-${i}`} className="flex flex-wrap justify-between gap-x-4">
+              <span>{s.url ? <a href={s.url} className="underline" target="_blank" rel="noreferrer">{s.name}</a> : s.name}{s.article && `, ${s.article}`}{s.date && ` · дата документа: ${s.date}`}</span>
               <time dateTime={s.fetched_at} className="text-muted-foreground">
                 {formatDateTime(s.fetched_at)}
               </time>

@@ -1,0 +1,346 @@
+{
+  "overall_level": "medium",
+  "summary": "Предварительная проверка отдельного склада: недостаточно данных.",
+  "parcel": {
+    "cadastral_number": "77:03:0006007:16",
+    "area_m2": 11167,
+    "land_category": null,
+    "permitted_use": null,
+    "geometry": null,
+    "address": null,
+    "cadastral_value_rub": null,
+    "observations": {
+      "cadastral_number": [
+        {
+          "value": "77:03:0006007:16",
+          "source": {
+            "document": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+            "date": "2026-03-31",
+            "url": "https://vestnikmoscow.mos.ru/wp-content/uploads/2026/04/zhurnal-vestnik-moskvy-speczialnyj-vypusk-%E2%84%96-13.pdf",
+            "quote": null,
+            "verification_status": "user_provided_transcription",
+            "article": "п. 1.3; приложение 2, строка 4",
+            "file": "moscow-867.json",
+            "sha256": "13d9ec35099cf8311fbb9c1deee73c498369852ccff4fc9e46fc90242e3b07c5"
+          }
+        }
+      ],
+      "area_m2": [
+        {
+          "value": 11167,
+          "source": {
+            "document": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+            "date": "2026-03-31",
+            "url": "https://vestnikmoscow.mos.ru/wp-content/uploads/2026/04/zhurnal-vestnik-moskvy-speczialnyj-vypusk-%E2%84%96-13.pdf",
+            "quote": null,
+            "verification_status": "user_provided_transcription",
+            "article": "приложение 2, строка 4",
+            "file": "moscow-867.json",
+            "sha256": "13d9ec35099cf8311fbb9c1deee73c498369852ccff4fc9e46fc90242e3b07c5"
+          }
+        }
+      ],
+      "land_category": [],
+      "permitted_use": [],
+      "geometry": [],
+      "official_boundary": [],
+      "krt": [
+        {
+          "value": "Прожектор",
+          "source": {
+            "document": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+            "date": "2026-03-31",
+            "url": "https://vestnikmoscow.mos.ru/wp-content/uploads/2026/04/zhurnal-vestnik-moskvy-speczialnyj-vypusk-%E2%84%96-13.pdf",
+            "quote": null,
+            "verification_status": "user_provided_transcription",
+            "article": "п. 1.3; приложение 2, строка 4",
+            "file": "moscow-867.json",
+            "sha256": "13d9ec35099cf8311fbb9c1deee73c498369852ccff4fc9e46fc90242e3b07c5"
+          }
+        }
+      ],
+      "warehouse_project_use": [
+        {
+          "value": "Отдельный склад отсутствует в перечне основных видов использования для реализации проекта",
+          "source": {
+            "document": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+            "date": "2026-03-31",
+            "url": "https://vestnikmoscow.mos.ru/wp-content/uploads/2026/04/zhurnal-vestnik-moskvy-speczialnyj-vypusk-%E2%84%96-13.pdf",
+            "quote": null,
+            "verification_status": "user_provided_transcription",
+            "article": "приложение 1, раздел 2",
+            "file": "moscow-867.json",
+            "sha256": "13d9ec35099cf8311fbb9c1deee73c498369852ccff4fc9e46fc90242e3b07c5"
+          }
+        }
+      ],
+      "applicable_obstacle": []
+    },
+    "geometry_crs": null
+  },
+  "zones": [],
+  "risks": [
+    {
+      "id": "krt",
+      "level": "medium",
+      "title": "КРТ «Прожектор»: отдельный склад не указан",
+      "finding": "Участок включён в проект КРТ. В перечне основных видов использования для реализации проекта отдельный склад отсутствует. Это риск, а не установленный запрет строительства.",
+      "basis": [
+        {
+          "document": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+          "date": "2026-03-31",
+          "url": "https://vestnikmoscow.mos.ru/wp-content/uploads/2026/04/zhurnal-vestnik-moskvy-speczialnyj-vypusk-%E2%84%96-13.pdf",
+          "quote": null,
+          "verification_status": "user_provided_transcription",
+          "article": "п. 1.3; приложение 2, строка 4",
+          "file": "moscow-867.json",
+          "sha256": "13d9ec35099cf8311fbb9c1deee73c498369852ccff4fc9e46fc90242e3b07c5"
+        },
+        {
+          "document": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+          "date": "2026-03-31",
+          "url": "https://vestnikmoscow.mos.ru/wp-content/uploads/2026/04/zhurnal-vestnik-moskvy-speczialnyj-vypusk-%E2%84%96-13.pdf",
+          "quote": null,
+          "verification_status": "user_provided_transcription",
+          "article": "приложение 1, раздел 2",
+          "file": "moscow-867.json",
+          "sha256": "13d9ec35099cf8311fbb9c1deee73c498369852ccff4fc9e46fc90242e3b07c5"
+        }
+      ],
+      "recommendation": "Сопоставить зарегистрированный ВРИ, действующие ПЗЗ и стадию реализации КРТ.",
+      "zone_ids": []
+    }
+  ],
+  "pluses": [],
+  "conditions": [
+    "Какой ВРИ зарегистрирован за участком? Нужна актуальная выписка ЕГРН / КПТ Росреестра.",
+    "Что разрешают действующие ПЗЗ Москвы? Нужны актуальные текст регламента, карта зоны и ГПЗУ.",
+    "На какой стадии проект КРТ «Прожектор»? Нужны действующее решение, договор КРТ и документация по планировке.",
+    "Какие ограничения пересекают участок? Нужны официальные контуры участка и зон с известными системами координат."
+  ],
+  "verdict": "insufficient_data",
+  "verdict_label": "Недостаточно данных",
+  "requires_review": true,
+  "review_reasons": [
+    "Нет данных: категория земель",
+    "Нет данных: зарегистрированный ВРИ",
+    "Нет данных: границы в известной системе координат",
+    "Не загружены действующие ПЗЗ, сведения о стадии КРТ и официальные контуры ограничений.",
+    "Сверить переданные сведения с оригиналом официального постановления № 867-ПП: PDF ещё не загружен."
+  ],
+  "review_questions": [
+    "Какой ВРИ зарегистрирован за участком? Нужна актуальная выписка ЕГРН / КПТ Росреестра.",
+    "Что разрешают действующие ПЗЗ Москвы? Нужны актуальные текст регламента, карта зоны и ГПЗУ.",
+    "На какой стадии проект КРТ «Прожектор»? Нужны действующее решение, договор КРТ и документация по планировке.",
+    "Какие ограничения пересекают участок? Нужны официальные контуры участка и зон с известными системами координат."
+  ],
+  "missing_data": [
+    "land_category",
+    "permitted_use",
+    "geometry"
+  ],
+  "conflicts": [],
+  "intersection_status": "not_calculated",
+  "model_status": "model_not_ready",
+  "model_version": null,
+  "basis": [
+    {
+      "document": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+      "date": "2026-03-31",
+      "url": "https://vestnikmoscow.mos.ru/wp-content/uploads/2026/04/zhurnal-vestnik-moskvy-speczialnyj-vypusk-%E2%84%96-13.pdf",
+      "quote": null,
+      "verification_status": "user_provided_transcription",
+      "article": "п. 1.3; приложение 2, строка 4",
+      "file": "moscow-867.json",
+      "sha256": "13d9ec35099cf8311fbb9c1deee73c498369852ccff4fc9e46fc90242e3b07c5"
+    },
+    {
+      "document": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+      "date": "2026-03-31",
+      "url": "https://vestnikmoscow.mos.ru/wp-content/uploads/2026/04/zhurnal-vestnik-moskvy-speczialnyj-vypusk-%E2%84%96-13.pdf",
+      "quote": null,
+      "verification_status": "user_provided_transcription",
+      "article": "приложение 2, строка 4",
+      "file": "moscow-867.json",
+      "sha256": "13d9ec35099cf8311fbb9c1deee73c498369852ccff4fc9e46fc90242e3b07c5"
+    },
+    {
+      "document": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+      "date": "2026-03-31",
+      "url": "https://vestnikmoscow.mos.ru/wp-content/uploads/2026/04/zhurnal-vestnik-moskvy-speczialnyj-vypusk-%E2%84%96-13.pdf",
+      "quote": null,
+      "verification_status": "user_provided_transcription",
+      "article": "приложение 1, раздел 2",
+      "file": "moscow-867.json",
+      "sha256": "13d9ec35099cf8311fbb9c1deee73c498369852ccff4fc9e46fc90242e3b07c5"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+      "fetched_at": "2026-03-31",
+      "document": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+      "date": "2026-03-31",
+      "url": "https://vestnikmoscow.mos.ru/wp-content/uploads/2026/04/zhurnal-vestnik-moskvy-speczialnyj-vypusk-%E2%84%96-13.pdf",
+      "quote": null,
+      "verification_status": "user_provided_transcription",
+      "article": "п. 1.3; приложение 2, строка 4",
+      "file": "moscow-867.json",
+      "sha256": "13d9ec35099cf8311fbb9c1deee73c498369852ccff4fc9e46fc90242e3b07c5"
+    },
+    {
+      "name": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+      "fetched_at": "2026-03-31",
+      "document": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+      "date": "2026-03-31",
+      "url": "https://vestnikmoscow.mos.ru/wp-content/uploads/2026/04/zhurnal-vestnik-moskvy-speczialnyj-vypusk-%E2%84%96-13.pdf",
+      "quote": null,
+      "verification_status": "user_provided_transcription",
+      "article": "приложение 2, строка 4",
+      "file": "moscow-867.json",
+      "sha256": "13d9ec35099cf8311fbb9c1deee73c498369852ccff4fc9e46fc90242e3b07c5"
+    },
+    {
+      "name": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+      "fetched_at": "2026-03-31",
+      "document": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+      "date": "2026-03-31",
+      "url": "https://vestnikmoscow.mos.ru/wp-content/uploads/2026/04/zhurnal-vestnik-moskvy-speczialnyj-vypusk-%E2%84%96-13.pdf",
+      "quote": null,
+      "verification_status": "user_provided_transcription",
+      "article": "приложение 1, раздел 2",
+      "file": "moscow-867.json",
+      "sha256": "13d9ec35099cf8311fbb9c1deee73c498369852ccff4fc9e46fc90242e3b07c5"
+    }
+  ],
+  "generated_at": "2026-11-30T08:38:22.701792+00:00",
+  "disclaimer": "Отчёт носит рекомендательный характер и не является юридическим заключением. Выводы сформированы автоматически на основе открытых данных и требуют проверки юристом перед принятием решения о сделке.",
+  "training_card": {
+    "schema_version": "1.0.0",
+    "cadastral_number": "77:03:0006007:16",
+    "purpose": "warehouse",
+    "features": {
+      "observations": {
+        "cadastral_number": [
+          {
+            "value": "77:03:0006007:16",
+            "source": {
+              "document": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+              "date": "2026-03-31",
+              "url": "https://vestnikmoscow.mos.ru/wp-content/uploads/2026/04/zhurnal-vestnik-moskvy-speczialnyj-vypusk-%E2%84%96-13.pdf",
+              "quote": null,
+              "verification_status": "user_provided_transcription",
+              "article": "п. 1.3; приложение 2, строка 4",
+              "file": "moscow-867.json",
+              "sha256": "13d9ec35099cf8311fbb9c1deee73c498369852ccff4fc9e46fc90242e3b07c5"
+            }
+          }
+        ],
+        "area_m2": [
+          {
+            "value": 11167,
+            "source": {
+              "document": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+              "date": "2026-03-31",
+              "url": "https://vestnikmoscow.mos.ru/wp-content/uploads/2026/04/zhurnal-vestnik-moskvy-speczialnyj-vypusk-%E2%84%96-13.pdf",
+              "quote": null,
+              "verification_status": "user_provided_transcription",
+              "article": "приложение 2, строка 4",
+              "file": "moscow-867.json",
+              "sha256": "13d9ec35099cf8311fbb9c1deee73c498369852ccff4fc9e46fc90242e3b07c5"
+            }
+          }
+        ],
+        "land_category": [],
+        "permitted_use": [],
+        "geometry": [],
+        "official_boundary": [],
+        "krt": [
+          {
+            "value": "Прожектор",
+            "source": {
+              "document": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+              "date": "2026-03-31",
+              "url": "https://vestnikmoscow.mos.ru/wp-content/uploads/2026/04/zhurnal-vestnik-moskvy-speczialnyj-vypusk-%E2%84%96-13.pdf",
+              "quote": null,
+              "verification_status": "user_provided_transcription",
+              "article": "п. 1.3; приложение 2, строка 4",
+              "file": "moscow-867.json",
+              "sha256": "13d9ec35099cf8311fbb9c1deee73c498369852ccff4fc9e46fc90242e3b07c5"
+            }
+          }
+        ],
+        "warehouse_project_use": [
+          {
+            "value": "Отдельный склад отсутствует в перечне основных видов использования для реализации проекта",
+            "source": {
+              "document": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+              "date": "2026-03-31",
+              "url": "https://vestnikmoscow.mos.ru/wp-content/uploads/2026/04/zhurnal-vestnik-moskvy-speczialnyj-vypusk-%E2%84%96-13.pdf",
+              "quote": null,
+              "verification_status": "user_provided_transcription",
+              "article": "приложение 1, раздел 2",
+              "file": "moscow-867.json",
+              "sha256": "13d9ec35099cf8311fbb9c1deee73c498369852ccff4fc9e46fc90242e3b07c5"
+            }
+          }
+        ],
+        "applicable_obstacle": []
+      },
+      "missing_data": [
+        "land_category",
+        "permitted_use",
+        "geometry"
+      ],
+      "conflicts": [],
+      "intersection_status": "not_calculated"
+    },
+    "assessment": {
+      "verdict": null,
+      "proposed_verdict": "insufficient_data",
+      "requires_review": null,
+      "proposed_requires_review": true,
+      "review_reasons": [
+        "Нет данных: категория земель",
+        "Нет данных: зарегистрированный ВРИ",
+        "Нет данных: границы в известной системе координат",
+        "Не загружены действующие ПЗЗ, сведения о стадии КРТ и официальные контуры ограничений.",
+        "Сверить переданные сведения с оригиналом официального постановления № 867-ПП: PDF ещё не загружен."
+      ],
+      "basis": [
+        {
+          "document": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+          "date": "2026-03-31",
+          "url": "https://vestnikmoscow.mos.ru/wp-content/uploads/2026/04/zhurnal-vestnik-moskvy-speczialnyj-vypusk-%E2%84%96-13.pdf",
+          "quote": null,
+          "verification_status": "user_provided_transcription",
+          "article": "п. 1.3; приложение 2, строка 4",
+          "file": "moscow-867.json",
+          "sha256": "13d9ec35099cf8311fbb9c1deee73c498369852ccff4fc9e46fc90242e3b07c5"
+        },
+        {
+          "document": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+          "date": "2026-03-31",
+          "url": "https://vestnikmoscow.mos.ru/wp-content/uploads/2026/04/zhurnal-vestnik-moskvy-speczialnyj-vypusk-%E2%84%96-13.pdf",
+          "quote": null,
+          "verification_status": "user_provided_transcription",
+          "article": "приложение 2, строка 4",
+          "file": "moscow-867.json",
+          "sha256": "13d9ec35099cf8311fbb9c1deee73c498369852ccff4fc9e46fc90242e3b07c5"
+        },
+        {
+          "document": "Постановление Правительства Москвы от 31.03.2026 № 867-ПП",
+          "date": "2026-03-31",
+          "url": "https://vestnikmoscow.mos.ru/wp-content/uploads/2026/04/zhurnal-vestnik-moskvy-speczialnyj-vypusk-%E2%84%96-13.pdf",
+          "quote": null,
+          "verification_status": "user_provided_transcription",
+          "article": "приложение 1, раздел 2",
+          "file": "moscow-867.json",
+          "sha256": "13d9ec35099cf8311fbb9c1deee73c498369852ccff4fc9e46fc90242e3b07c5"
+        }
+      ],
+      "label_status": "draft",
+      "confirmed_at": null
+    }
+  }
+}

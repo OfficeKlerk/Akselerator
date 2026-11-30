@@ -26,7 +26,7 @@ interface ParcelMapProps {
 function FitToParcel({ parcel }: { parcel?: Parcel | null }) {
   const map = useMap()
   useEffect(() => {
-    if (!parcel) return
+    if (!parcel?.geometry) return
     const bounds = L.geoJSON(parcel.geometry).getBounds()
     map.flyToBounds(bounds, { padding: [64, 64], maxZoom: 16, duration: 0.6 })
   }, [map, parcel])
@@ -88,7 +88,7 @@ export function ParcelMap({
             onEachFeature={(_, layer) => layer.bindTooltip(`${z.type_label}: ${z.name}`, { sticky: true })}
           />
         ))}
-        {parcel && (
+        {parcel?.geometry && (
           <GeoJSON
             key={parcel.cadastral_number}
             data={parcel.geometry}

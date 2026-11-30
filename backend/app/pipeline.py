@@ -6,7 +6,7 @@ import logging
 from celery import Celery
 from sqlalchemy import text
 
-from . import nspd, rules
+from . import nspd, rules, official
 from .config import CELERY_EAGER, REDIS_URL
 from .db import Check, Session
 
@@ -58,6 +58,13 @@ def run_check(check_id: str) -> None:
             session.commit()
 
         try:
+            if check.purpose == 'warehouse':
+                stage('collecting', 'Читаем загруженные официальные документы')
+                stage('analyzing', 'Проверяем основания и недостающие сведения')
+                check.report = official.build_report(session, check.cadastral_number)
+                check.overall_level = check.report['overall_level']
+                stage('done', None)
+                return
             stage("collecting", "Запрашиваем сведения об участке в НСПД")
             parcel = nspd.fetch_parcel(check.cadastral_number)
             check.address = parcel["address"]

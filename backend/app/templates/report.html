@@ -27,17 +27,33 @@
   <div class="muted">ПРАВОЗОР · участок {{ r.parcel.cadastral_number }} · цель: {{ purpose }} · сформирован {{ generated }}</div>
 
   <div class="summary">
-    <span class="badge {{ r.overall_level }}">{{ levels[r.overall_level] }}</span>
+    {% if r.verdict != 'insufficient_data' %}<span class="badge {{ r.overall_level }}">{{ levels[r.overall_level] }}</span>{% endif %}
     <p style="margin: 6pt 0 0">{{ r.summary }}</p>
   </div>
 
   <h2>Сведения об участке</h2>
+  {% if r.verdict_label %}
+  <p><strong>{{ r.verdict_label }}</strong> · Модель ещё не обучена</p>
+  <h2>Дополнительная проверка</h2>
+  <ul>{% for q in r.review_questions %}<li>{{ q }}</li>{% endfor %}</ul>
+  <ul>{% for q in r.review_reasons %}<li>{{ q }}</li>{% endfor %}</ul>
+  {% for field, observations in r.parcel.observations.items() %}
+    {% for o in observations %}<p>{{ field }}: {{ o.value if o.value is not none else 'нет данных' }} — {{ o.source.document }}, {{ o.source.date }}, {{ o.source.article }} {% if o.source.url %}<a href="{{ o.source.url }}">Официальный документ</a>{% endif %}</p>{% endfor %}
+  {% endfor %}
+  {% endif %}
+  {% if r.pluses is defined %}
+  <h2>Подтверждённые плюсы</h2>
+  {% if not r.pluses %}<p>Недостаточно сведений для подтверждения преимуществ участка.</p>{% endif %}
+  <ul>{% for p in r.pluses %}<li>{{ p }}</li>{% endfor %}</ul>
+  <h2>Условия принятия решения</h2>
+  <ul>{% for c in r.conditions %}<li>{{ c }}</li>{% endfor %}</ul>
+  {% endif %}
   <table>
-    <tr><th>Адрес</th><td>{{ r.parcel.address or "—" }}</td></tr>
-    <tr><th>Площадь</th><td>{{ num(r.parcel.area_m2) }} м²</td></tr>
-    <tr><th>Категория земель</th><td>{{ r.parcel.land_category or "—" }}</td></tr>
-    <tr><th>Вид разрешённого использования</th><td>{{ r.parcel.permitted_use or "—" }}</td></tr>
-    <tr><th>Кадастровая стоимость</th><td>{{ num(r.parcel.cadastral_value_rub) }} ₽</td></tr>
+    <tr><th>Адрес</th><td>{{ r.parcel.address or "нет данных" }}</td></tr>
+    <tr><th>Площадь</th><td>{% if r.parcel.area_m2 is not none %}{{ num(r.parcel.area_m2) }} м²{% else %}нет данных{% endif %}</td></tr>
+    <tr><th>Категория земель</th><td>{{ r.parcel.land_category or "нет данных" }}</td></tr>
+    <tr><th>Вид разрешённого использования</th><td>{{ r.parcel.permitted_use or "нет данных" }}</td></tr>
+    <tr><th>Кадастровая стоимость</th><td>{% if r.parcel.cadastral_value_rub is not none %}{{ num(r.parcel.cadastral_value_rub) }} ₽{% else %}нет данных{% endif %}</td></tr>
   </table>
 
   <h2>Пересечения с зонами</h2>
@@ -51,7 +67,7 @@
     {% endfor %}
   </table>
   {% else %}
-  <p class="muted">Пересечений с зонами не найдено.</p>
+  <p class="muted">{% if r.intersection_status == 'not_calculated' %}Пересечения не рассчитаны: нужны официальные контуры и системы координат.{% else %}Пересечений с зонами не найдено.{% endif %}</p>
   {% endif %}
 
   <h2>Риски и пути решения</h2>

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pravozor.local/schemas/training-card/1.0.0",
+  "title": "Карточка участка ПРАВОЗОР 1.0.0",
+  "type": "object",
+  "required": ["schema_version", "cadastral_number", "purpose", "features", "assessment"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "cadastral_number": {"type": "string", "pattern": "^77:"},
+    "purpose": {"const": "warehouse"},
+    "features": {
+      "type": "object",
+      "required": ["observations", "missing_data", "conflicts", "intersection_status"],
+      "properties": {
+        "observations": {"type": "object", "additionalProperties": {"type": "array", "items": {
+          "type": "object", "required": ["value", "source"],
+          "properties": {"value": {}, "source": {"type": "object", "required": ["document", "date", "article"]}}
+        }}},
+        "missing_data": {"type": "array", "items": {"type": "string"}},
+        "conflicts": {"type": "array", "items": {"type": "string"}},
+        "intersection_status": {"enum": ["not_calculated", "calculated"]}
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "required": ["verdict", "requires_review", "basis", "label_status", "confirmed_at"],
+      "properties": {
+        "verdict": {"enum": [null, "no_obstacles_found", "conditional", "obstacle_found", "insufficient_data"]},
+        "proposed_verdict": {"enum": ["no_obstacles_found", "conditional", "obstacle_found", "insufficient_data"]},
+        "requires_review": {"type": ["boolean", "null"]},
+        "proposed_requires_review": {"type": "boolean"},
+        "review_reasons": {"type": "array", "items": {"type": "string"}},
+        "basis": {"type": "array", "items": {"type": "object"}},
+        "label_status": {"enum": ["draft", "confirmed"]},
+        "confirmed_at": {"type": ["string", "null"]}
+      },
+      "allOf": [{"if": {"properties": {"label_status": {"const": "draft"}}},
+        "then": {"properties": {"verdict": {"type": "null"}, "requires_review": {"type": "null"}, "confirmed_at": {"type": "null"}}},
+        "else": {"required": ["confirmed_by"], "properties": {"verdict": {"type": "string"}, "requires_review": {"type": "boolean"}, "confirmed_at": {"type": "string"}, "confirmed_by": {"type": "string", "minLength": 1}}}}]
+    }
+  }
+}

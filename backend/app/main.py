@@ -6,7 +6,7 @@ from fastapi import APIRouter, FastAPI, HTTPException, Query, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
-from . import auth, nspd
+from . import auth, nspd, official
 from .auth import CurrentUser, Db
 from .db import Check, init_db
 from .pipeline import run_check
@@ -45,7 +45,9 @@ api.include_router(auth.router)
 
 
 @api.get("/parcels")
-def parcel(user: CurrentUser, cadastral_number: str = Query(pattern=CADASTRAL)):
+def parcel(user: CurrentUser, db: Db, cadastral_number: str = Query(pattern=CADASTRAL)):
+    if cadastral_number.startswith('77:'):
+        return official.parcel(db, cadastral_number)
     try:
         return nspd.fetch_parcel(cadastral_number)
     except nspd.ParcelError as e:
@@ -70,6 +72,8 @@ def list_checks(user: CurrentUser, db: Db):
 
 @api.post("/checks", status_code=202)
 def create_check(body: CheckIn, user: CurrentUser, db: Db):
+    if body.purpose == 'warehouse' and not body.cadastral_number.startswith('77:'):
+        raise HTTPException(422, 'Пилот для отдельного склада доступен только в Москве (77:).')
     check = Check(user_id=user.id, **body.model_dump())
     db.add(check)
     db.commit()

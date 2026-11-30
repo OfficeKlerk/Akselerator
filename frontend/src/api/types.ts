@@ -43,7 +43,8 @@ export interface Parcel {
   land_category: string | null
   permitted_use: string | null
   cadastral_value_rub: number | null
-  geometry: ParcelGeometry
+  geometry: ParcelGeometry | null
+  observations?: Record<string, { value: unknown; source: Citation & { date: string } }[]>
 }
 
 export type ZoneKind = 'zouit' | 'territorial'
@@ -84,9 +85,22 @@ export interface Risk {
 export interface DataSource {
   name: string
   fetched_at: string
+  date?: string
+  article?: string
+  url?: string | null
 }
 
 export interface Report {
+  pluses?: string[]
+  conditions?: string[]
+  verdict?: 'no_obstacles_found' | 'conditional' | 'obstacle_found' | 'insufficient_data'
+  verdict_label?: string
+  requires_review?: boolean
+  review_reasons?: string[]
+  review_questions?: string[]
+  model_status?: 'model_not_ready'
+  model_version?: string | null
+  intersection_status?: string
   overall_level: RiskLevel
   summary: string
   parcel: Parcel

@@ -24,6 +24,8 @@ import { cn } from '@/lib/utils'
 const schema = z.object({
   cadastral_number: cadastralSchema,
   purpose: z.enum(['warehouse', 'izhs', 'mkd'], { error: 'Выберите цель покупки' }),
+}).refine(v => v.purpose !== 'warehouse' || v.cadastral_number.startsWith('77:'), {
+  path: ['cadastral_number'], message: 'Пилот отдельного склада доступен только в Москве (77:).',
 })
 type FormInput = z.input<typeof schema>
 type FormOutput = z.output<typeof schema>
@@ -32,10 +34,10 @@ const PURPOSE_ICONS: Record<Purpose, LucideIcon> = { warehouse: Warehouse, izhs:
 
 function ParcelPreview({ parcel }: { parcel: Parcel }) {
   const rows: [string, string][] = [
-    ['Адрес', parcel.address ?? '—'],
-    ['Площадь', formatArea(parcel.area_m2)],
-    ['Категория земель', parcel.land_category ?? '—'],
-    ['Вид разрешённого использования', parcel.permitted_use ?? '—'],
+    ['Адрес', parcel.address ?? 'нет данных'],
+    ['Площадь', parcel.area_m2 === null ? 'нет данных' : formatArea(parcel.area_m2)],
+    ['Категория земель', parcel.land_category ?? 'нет данных'],
+    ['Вид разрешённого использования', parcel.permitted_use ?? 'нет данных'],
   ]
   return (
     <dl className="grid gap-3 rounded-lg bg-muted/60 p-4 text-sm sm:grid-cols-2">
@@ -131,7 +133,7 @@ export function NewCheckPage() {
               <div className="flex gap-2">
                 <Input
                   id="cadastral_number"
-                  placeholder="50:10:0010317:1234"
+                  placeholder="77:03:0006007:16"
                   inputMode="numeric"
                   autoComplete="off"
                   spellCheck={false}
@@ -163,8 +165,7 @@ export function NewCheckPage() {
                 </Button>
               </div>
               <FieldDescription id="cadastral-desc" className="flex items-center gap-1.5">
-                <MousePointerClick aria-hidden className="size-4 shrink-0" />
-                Или кликните по участку на карте
+                {purpose === 'warehouse' ? 'Введите московский кадастровый номер 77:. Используются загруженные документы.' : <><MousePointerClick aria-hidden className="size-4 shrink-0" />Или кликните по участку на карте</>}
               </FieldDescription>
               <FieldError id="cadastral-error" errors={[errors.cadastral_number]} />
             </Field>
@@ -190,7 +191,7 @@ export function NewCheckPage() {
               {!parcel.isFetching && !pickOnMap.isPending && lookupError && (
                 <Alert>
                   <AlertDescription>
-                    {lookupError.message}. Проверку всё равно можно запустить — бэкенд повторит запрос к НСПД.
+                    {lookupError.message}. Проверку всё равно можно запустить — бэкенд проверит доступные сведения.
                   </AlertDescription>
                 </Alert>
               )}
@@ -270,7 +271,7 @@ export function NewCheckPage() {
           label="Карта для выбора участка"
           parcel={shownParcel}
           pickedPoint={picked}
-          onPick={(lat, lng) => {
+          onPick={purpose === 'warehouse' ? undefined : (lat, lng) => {
             setPicked([lat, lng])
             setLookup(null)
             pickOnMap.mutate({ lat, lng })

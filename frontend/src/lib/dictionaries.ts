@@ -1,7 +1,7 @@
 import type { CheckStatus, Purpose, RiskLevel, ZoneKind } from '@/api/types'
 
 export const PURPOSES: Record<Purpose, { label: string; hint: string }> = {
-  warehouse: { label: 'Склад', hint: 'Складской или логистический комплекс' },
+  warehouse: { label: 'Отдельный склад', hint: 'Московский пилот: кадастровые номера 77:' },
   izhs: { label: 'ИЖС', hint: 'Индивидуальный жилой дом' },
   mkd: { label: 'МКД', hint: 'Многоквартирный жилой дом' },
 }
@@ -37,12 +37,12 @@ export const PROGRESS_STEPS: { status: CheckStatus; title: string; text: string 
   {
     status: 'collecting',
     title: 'Сбор данных',
-    text: 'Сведения об участке из НСПД и пересечение с зонами',
+    text: 'Сведения об участке и основания из доступных источников',
   },
   {
     status: 'analyzing',
     title: 'Анализ норм',
-    text: 'Поиск фрагментов ПЗЗ и законов, формирование выводов',
+    text: 'Проверка документальных оснований и недостающих сведений',
   },
   { status: 'done', title: 'Отчёт готов', text: 'Светофор рисков, основания и пути решения' },
 ]
