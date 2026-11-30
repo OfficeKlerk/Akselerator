@@ -1,0 +1,518 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Локальная карточка приёма ЕГРН",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "cadastral_number",
+    "quarter_number",
+    "purpose",
+    "facts",
+    "sources",
+    "checks",
+    "completeness",
+    "diagnostics",
+    "labels",
+    "identifiers"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "local-intake/1.0.0"
+    },
+    "cadastral_number": {
+      "type": "string",
+      "pattern": "^77:\\d{2}:\\d{6,7}:\\d{1,7}$"
+    },
+    "quarter_number": {
+      "type": "string",
+      "pattern": "^77:\\d{2}:\\d{6,7}$"
+    },
+    "purpose": {
+      "const": "warehouse"
+    },
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "area_m2",
+        "land_category",
+        "permitted_use",
+        "boundary",
+        "crs",
+        "territorial_zone",
+        "restrictions"
+      ],
+      "properties": {
+        "area_m2": {
+          "type": "object",
+          "required": [
+            "state",
+            "value",
+            "observations"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "present",
+                "missing",
+                "conflict"
+              ]
+            },
+            "value": {},
+            "observations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "value",
+                  "source_id",
+                  "article"
+                ],
+                "properties": {
+                  "value": {},
+                  "source_id": {
+                    "type": "string"
+                  },
+                  "article": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "land_category": {
+          "type": "object",
+          "required": [
+            "state",
+            "value",
+            "observations"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "present",
+                "missing",
+                "conflict"
+              ]
+            },
+            "value": {},
+            "observations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "value",
+                  "source_id",
+                  "article"
+                ],
+                "properties": {
+                  "value": {},
+                  "source_id": {
+                    "type": "string"
+                  },
+                  "article": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "permitted_use": {
+          "type": "object",
+          "required": [
+            "state",
+            "value",
+            "observations"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "present",
+                "missing",
+                "conflict"
+              ]
+            },
+            "value": {},
+            "observations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "value",
+                  "source_id",
+                  "article"
+                ],
+                "properties": {
+                  "value": {},
+                  "source_id": {
+                    "type": "string"
+                  },
+                  "article": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "boundary": {
+          "type": "object",
+          "required": [
+            "state",
+            "value",
+            "observations"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "present",
+                "missing",
+                "conflict"
+              ]
+            },
+            "value": {},
+            "observations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "value",
+                  "source_id",
+                  "article"
+                ],
+                "properties": {
+                  "value": {},
+                  "source_id": {
+                    "type": "string"
+                  },
+                  "article": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "crs": {
+          "type": "object",
+          "required": [
+            "state",
+            "value",
+            "observations"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "present",
+                "missing",
+                "conflict"
+              ]
+            },
+            "value": {},
+            "observations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "value",
+                  "source_id",
+                  "article"
+                ],
+                "properties": {
+                  "value": {},
+                  "source_id": {
+                    "type": "string"
+                  },
+                  "article": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "territorial_zone": {
+          "type": "object",
+          "required": [
+            "state",
+            "value",
+            "observations"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "present",
+                "missing",
+                "conflict"
+              ]
+            },
+            "value": {},
+            "observations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "value",
+                  "source_id",
+                  "article"
+                ],
+                "properties": {
+                  "value": {},
+                  "source_id": {
+                    "type": "string"
+                  },
+                  "article": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "restrictions": {
+          "type": "object",
+          "required": [
+            "state",
+            "value",
+            "observations"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "present",
+                "missing",
+                "conflict"
+              ]
+            },
+            "value": {},
+            "observations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "value",
+                  "source_id",
+                  "article"
+                ],
+                "properties": {
+                  "value": {},
+                  "source_id": {
+                    "type": "string"
+                  },
+                  "article": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "document",
+          "document_number",
+          "date",
+          "file",
+          "received_at",
+          "member",
+          "sha256",
+          "signature_status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "document": {
+            "type": "string"
+          },
+          "document_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "file": {
+            "type": "string"
+          },
+          "received_at": {
+            "type": "string"
+          },
+          "member": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "signature_status": {
+            "const": "not_verified"
+          }
+        }
+      }
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "warehouse_pzz",
+        "restrictions_intersection"
+      ],
+      "properties": {
+        "warehouse_pzz": {
+          "type": "object",
+          "required": [
+            "status",
+            "result",
+            "reasons"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "not_performed"
+            },
+            "result": {
+              "type": "null"
+            },
+            "reasons": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "restrictions_intersection": {
+          "type": "object",
+          "required": [
+            "status",
+            "result",
+            "reasons"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "not_performed"
+            },
+            "result": {
+              "type": "null"
+            },
+            "reasons": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "completeness": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "missing",
+          "conflict"
+        ]
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "verdict",
+        "requires_review",
+        "review_reasons",
+        "basis"
+      ],
+      "properties": {
+        "status": {
+          "const": "draft"
+        },
+        "verdict": {
+          "type": "null"
+        },
+        "requires_review": {
+          "type": "null"
+        },
+        "review_reasons": {
+          "type": "null"
+        },
+        "basis": {
+          "type": "array",
+          "maxItems": 0
+        }
+      }
+    },
+    "identifiers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "value",
+          "source_id",
+          "article"
+        ],
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "article": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
