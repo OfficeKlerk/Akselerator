@@ -9,6 +9,7 @@ import { formatDateTime } from '@/lib/format'
 import { useTitle } from '@/lib/use-title'
 import { CheckProgress } from './CheckProgress'
 import { ReportView } from './ReportView'
+import { ExtractUpload } from './ExtractUpload'
 
 export function CheckPage() {
   const { id = '' } = useParams()
@@ -68,7 +69,15 @@ export function CheckPage() {
 
           {check.status !== 'failed' && check.status !== 'done' && <CheckProgress check={check} />}
 
-          {check.status === 'done' && check.report && <ReportView check={check} report={check.report} />}
+          {check.status === 'done' && check.report && <><ExtractUpload check={check} /><ReportView check={check} report={check.report} /></>}
+          {!!check.documents?.length && <section className="rounded-2xl border bg-card p-6 space-y-3">
+            <h2 className="text-xl font-semibold">Документы этой проверки</h2>
+            <ul className="space-y-3">{check.documents.map(d => <li key={d.id}>
+              <a href={d.url} className="underline">{d.filename} — скачать оригинал</a>
+              <p className="text-sm">Дата документа: {d.document_date}. Дата подписания: {d.signed_at ? (d.signed_at.length === 10 ? d.signed_at : formatDateTime(d.signed_at)) : 'нет данных'}. Загружен: {formatDateTime(d.uploaded_at)}.</p>
+              <p className="text-sm text-muted-foreground">Подлинность электронной подписи не проверена.</p>
+            </li>)}</ul>
+          </section>}
         </>
       )}
     </div>

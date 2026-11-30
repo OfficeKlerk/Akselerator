@@ -34,6 +34,21 @@ export function useCreateCheck() {
   })
 }
 
+export function useUploadExtract(id: string) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (file: File) => {
+      const data = new FormData()
+      data.append('file', file)
+      return apiFetch<Check>(`/checks/${id}/documents`, { method: 'POST', body: data })
+    },
+    onSuccess: (check) => {
+      qc.setQueryData(['checks', id], check)
+      void qc.invalidateQueries({ queryKey: ['checks'], exact: true })
+    },
+  })
+}
+
 /** PDF рендерит бэкенд (Jinja2 + WeasyPrint) из того же шаблона, что и страница отчёта */
 export async function downloadReportPdf(id: string, cadastralNumber: string) {
   const res = await fetch(`${API_BASE}/checks/${id}/report.pdf`, { credentials: 'include' })

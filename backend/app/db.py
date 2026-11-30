@@ -71,15 +71,13 @@ class OfficialDocument(Base):
 
 
 def init_db() -> None:
-    # shortcut: create_all вместо миграций Alembic — он не меняет существующие таблицы; завести Alembic при первом изменении схемы
-    if engine.dialect.name == 'postgresql':
-        with engine.begin() as conn:
-            conn.execute(text("CREATE EXTENSION IF NOT EXISTS postgis"))
-    Base.metadata.create_all(engine)
-    from .import_official import import_card
+    """Access check only. Schema deployment and seeding are explicitly deferred."""
     from pathlib import Path
-    with Session.begin() as session:
-        import_card(session, Path(__file__).parent.parent / 'data' / 'moscow-867.json')
+    if engine.dialect.name == 'sqlite' and engine.url.database != ':memory:':
+        if not engine.url.database or not Path(engine.url.database).is_file():
+            raise RuntimeError('Нужна существующая БД. Создание файлов и схемы при запуске отключено.')
+    with engine.connect() as connection:
+        connection.execute(text('SELECT 1'))
 
 
 def get_session():

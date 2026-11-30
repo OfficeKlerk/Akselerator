@@ -122,6 +122,15 @@ export interface CheckSummary {
 }
 
 export interface Check extends CheckSummary {
+  documents?: { id: string; filename: string; document_date: string; signed_at: string | null; uploaded_at: string; signature_status: string; url: string }[]
+  next_action?: {
+    type: 'upload_egrn_extract'
+    cadastral_number: string
+    document_name: string
+    fields: string[]
+    reasons: string[]
+    order_url: string
+  } | null
   /** Текущий шаг для пользователя, например «Запрашиваем данные НСПД» */
   stage_message: string | null
   error: string | null

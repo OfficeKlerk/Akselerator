@@ -13,3 +13,5 @@ node_modules/
 dist/
 .npm-cache/
 *.sqlite3
+imports/
+.local-data/

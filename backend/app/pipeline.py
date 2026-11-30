@@ -61,7 +61,7 @@ def run_check(check_id: str) -> None:
             if check.purpose == 'warehouse':
                 stage('collecting', 'Читаем загруженные официальные документы')
                 stage('analyzing', 'Проверяем основания и недостающие сведения')
-                check.report = official.build_report(session, check.cadastral_number)
+                check.report = official.build_report(session, check.cadastral_number, check.id)
                 check.overall_level = check.report['overall_level']
                 stage('done', None)
                 return
