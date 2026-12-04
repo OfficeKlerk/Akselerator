@@ -8,6 +8,10 @@ import { NotFoundPage } from '@/pages/NotFoundPage'
 
 export const router = createBrowserRouter([
   {
+    path: '/model-demo',
+    lazy: () => import('@/pages/SyntheticModelPage').then((m) => ({ Component: m.SyntheticModelPage })),
+  },
+  {
     element: <GuestOnly />,
     children: [
       { path: '/login', element: <LoginPage /> },

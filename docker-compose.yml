@@ -27,6 +27,9 @@ services:
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       # прокси с российским IP, если НСПД блокирует адрес сервера
       NSPD_PROXY: ${NSPD_PROXY:-}
+      SYNTHETIC_MODEL_PATH: /srv/models/synthetic-warehouse-v1.json
+    volumes:
+      - ./models:/srv/models:ro
     depends_on:
       db:
         condition: service_healthy

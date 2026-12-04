@@ -1,0 +1,155 @@
+{
+  "model_status": "synthetic_demo",
+  "training": {
+    "seed": 42,
+    "max_depth": 10,
+    "min_leaf": 4,
+    "dataset_sha256": "95645b94f77295c6ff105adc38bbb81dd897dd97ac821f1a9aef7c4d8c71f34a",
+    "training_cards": 3200,
+    "test_cards": 800,
+    "training_groups": 1600,
+    "test_groups": 400,
+    "split": "80/20 stratified by class, grouped by features excluding nuisance area",
+    "training_class_counts": {
+      "no_obstacles_found": 800,
+      "conditional": 800,
+      "obstacle_found": 800,
+      "insufficient_data": 800
+    },
+    "test_class_counts": {
+      "no_obstacles_found": 200,
+      "conditional": 200,
+      "obstacle_found": 200,
+      "insufficient_data": 200
+    }
+  },
+  "train": {
+    "accuracy": 0.974375,
+    "macro_f1": 0.9740249122807636,
+    "class_order": [
+      "no_obstacles_found",
+      "conditional",
+      "obstacle_found",
+      "insufficient_data"
+    ],
+    "confusion_matrix": [
+      [
+        800,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        800,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        800,
+        0
+      ],
+      [
+        30,
+        52,
+        0,
+        718
+      ]
+    ],
+    "confusion_matrix_axes": "rows: actual, columns: predicted",
+    "per_class": {
+      "no_obstacles_found": {
+        "precision": 0.963855421686747,
+        "recall": 1.0,
+        "f1": 0.9815950920245399,
+        "support": 800
+      },
+      "conditional": {
+        "precision": 0.9389671361502347,
+        "recall": 1.0,
+        "f1": 0.9685230024213075,
+        "support": 800
+      },
+      "obstacle_found": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 800
+      },
+      "insufficient_data": {
+        "precision": 1.0,
+        "recall": 0.8975,
+        "f1": 0.9459815546772068,
+        "support": 800
+      }
+    }
+  },
+  "test": {
+    "accuracy": 0.9625,
+    "macro_f1": 0.9618842050527152,
+    "class_order": [
+      "no_obstacles_found",
+      "conditional",
+      "obstacle_found",
+      "insufficient_data"
+    ],
+    "confusion_matrix": [
+      [
+        200,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        200,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        200,
+        0
+      ],
+      [
+        6,
+        24,
+        0,
+        170
+      ]
+    ],
+    "confusion_matrix_axes": "rows: actual, columns: predicted",
+    "per_class": {
+      "no_obstacles_found": {
+        "precision": 0.970873786407767,
+        "recall": 1.0,
+        "f1": 0.9852216748768473,
+        "support": 200
+      },
+      "conditional": {
+        "precision": 0.8928571428571429,
+        "recall": 1.0,
+        "f1": 0.9433962264150945,
+        "support": 200
+      },
+      "obstacle_found": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 200
+      },
+      "insufficient_data": {
+        "precision": 1.0,
+        "recall": 0.85,
+        "f1": 0.9189189189189189,
+        "support": 200
+      }
+    }
+  },
+  "majority_baseline_accuracy": 0.25,
+  "notice": "Учебная модель на искусственных карточках. Метки заданы генератором; качество на реальных участках не измерялось. Результат требует проверки человеком.",
+  "limitation": "Отложенные сценарии того же генератора; независимой реальной разметки нет."
+}

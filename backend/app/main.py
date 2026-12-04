@@ -13,6 +13,7 @@ from .auth import CurrentUser, Db
 from .db import Check, init_db
 from .pipeline import run_check
 from .report import render_pdf
+from .synthetic_api import router as synthetic_router
 
 CADASTRAL = r"^\d{2}:\d{2}:\d{6,7}:\d{1,7}$"
 
@@ -196,3 +197,4 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="ПРАВОЗОР API", lifespan=lifespan)
 app.include_router(api)
+app.include_router(synthetic_router)

@@ -56,6 +56,9 @@ export function AppLayout() {
           </nav>
 
           <div className="ml-auto flex items-center gap-2 print:hidden">
+            <Button asChild variant="outline" className="min-h-11">
+              <Link to="/model-demo"><FlaskConical aria-hidden /><span className="hidden sm:inline">Учебная модель</span><span className="sm:hidden">Модель</span></Link>
+            </Button>
             <Button asChild size="sm" className="h-9">
               <Link to="/checks/new">
                 <Plus aria-hidden />

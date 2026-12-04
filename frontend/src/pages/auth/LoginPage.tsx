@@ -84,6 +84,9 @@ export function LoginPage() {
             Демо-режим: поля заполнены тестовой учётной записью.
           </p>
         )}
+        <Link to="/model-demo" className="block rounded-md py-3 text-center text-sm font-medium text-primary underline-offset-4 hover:underline">
+          Проверить учебную модель без регистрации
+        </Link>
       </form>
     </AuthLayout>
   )

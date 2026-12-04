@@ -1,0 +1,224 @@
+[
+  {
+    "card_id": "synthetic-001161",
+    "model_status": "synthetic_demo",
+    "model_version": "synthetic-warehouse/1.0.0",
+    "demo_verdict": "no_obstacles_found",
+    "demo_verdict_label": "Препятствий не выявлено",
+    "requires_review": true,
+    "class_shares": {
+      "no_obstacles_found": 0.963855421686747,
+      "conditional": 0.0,
+      "obstacle_found": 0.0,
+      "insufficient_data": 0.03614457831325301
+    },
+    "scores_meaning": "Доли учебных примеров в листе дерева, не вероятность юридического исхода",
+    "decision_path": [
+      {
+        "feature": "city_rules=prohibited",
+        "value": 0.0,
+        "comparison": "<=",
+        "threshold": 0.5
+      },
+      {
+        "feature": "restrictions=prohibition",
+        "value": 0.0,
+        "comparison": "<=",
+        "threshold": 0.5
+      },
+      {
+        "feature": "missing_count",
+        "value": 0.0,
+        "comparison": "<=",
+        "threshold": 0.5
+      },
+      {
+        "feature": "stale_count",
+        "value": 0.0,
+        "comparison": "<=",
+        "threshold": 0.5
+      },
+      {
+        "feature": "city_rules=allowed",
+        "value": 1.0,
+        "comparison": ">",
+        "threshold": 0.5
+      },
+      {
+        "feature": "krt_stage=absent",
+        "value": 1.0,
+        "comparison": ">",
+        "threshold": 0.5
+      },
+      {
+        "feature": "restrictions=none",
+        "value": 1.0,
+        "comparison": ">",
+        "threshold": 0.5
+      },
+      {
+        "feature": "permitted_use=warehouse",
+        "value": 1.0,
+        "comparison": ">",
+        "threshold": 0.5
+      },
+      {
+        "feature": "coverage_ratio",
+        "value": 0.908,
+        "comparison": "<=",
+        "threshold": 1.001
+      },
+      {
+        "feature": "height_ratio",
+        "value": 0.475,
+        "comparison": "<=",
+        "threshold": 0.9989999999999999
+      }
+    ],
+    "notice": "Учебная модель на искусственных карточках. Метки заданы генератором; качество на реальных участках не измерялось. Результат требует проверки человеком."
+  },
+  {
+    "card_id": "synthetic-001046",
+    "model_status": "synthetic_demo",
+    "model_version": "synthetic-warehouse/1.0.0",
+    "demo_verdict": "conditional",
+    "demo_verdict_label": "Допустимо при условиях",
+    "requires_review": true,
+    "class_shares": {
+      "no_obstacles_found": 0.0,
+      "conditional": 0.9551282051282052,
+      "obstacle_found": 0.0,
+      "insufficient_data": 0.04487179487179487
+    },
+    "scores_meaning": "Доли учебных примеров в листе дерева, не вероятность юридического исхода",
+    "decision_path": [
+      {
+        "feature": "city_rules=prohibited",
+        "value": 0.0,
+        "comparison": "<=",
+        "threshold": 0.5
+      },
+      {
+        "feature": "restrictions=prohibition",
+        "value": 0.0,
+        "comparison": "<=",
+        "threshold": 0.5
+      },
+      {
+        "feature": "missing_count",
+        "value": 0.0,
+        "comparison": "<=",
+        "threshold": 0.5
+      },
+      {
+        "feature": "stale_count",
+        "value": 0.0,
+        "comparison": "<=",
+        "threshold": 0.5
+      },
+      {
+        "feature": "city_rules=allowed",
+        "value": 0.0,
+        "comparison": "<=",
+        "threshold": 0.5
+      },
+      {
+        "feature": "city_rules=conditional",
+        "value": 1.0,
+        "comparison": ">",
+        "threshold": 0.5
+      },
+      {
+        "feature": "conflict_count",
+        "value": 0.0,
+        "comparison": "<=",
+        "threshold": 0.5
+      },
+      {
+        "feature": "intersection_calculated",
+        "value": 1.0,
+        "comparison": ">",
+        "threshold": 0.5
+      },
+      {
+        "feature": "permitted_use=unknown",
+        "value": 0.0,
+        "comparison": "<=",
+        "threshold": 0.5
+      },
+      {
+        "feature": "krt_stage=unknown",
+        "value": 0.0,
+        "comparison": "<=",
+        "threshold": 0.5
+      }
+    ],
+    "notice": "Учебная модель на искусственных карточках. Метки заданы генератором; качество на реальных участках не измерялось. Результат требует проверки человеком."
+  },
+  {
+    "card_id": "synthetic-002495",
+    "model_status": "synthetic_demo",
+    "model_version": "synthetic-warehouse/1.0.0",
+    "demo_verdict": "obstacle_found",
+    "demo_verdict_label": "Выявлено препятствие",
+    "requires_review": true,
+    "class_shares": {
+      "no_obstacles_found": 0.0,
+      "conditional": 0.0,
+      "obstacle_found": 1.0,
+      "insufficient_data": 0.0
+    },
+    "scores_meaning": "Доли учебных примеров в листе дерева, не вероятность юридического исхода",
+    "decision_path": [
+      {
+        "feature": "city_rules=prohibited",
+        "value": 1.0,
+        "comparison": ">",
+        "threshold": 0.5
+      },
+      {
+        "feature": "source_reviewed",
+        "value": 1.0,
+        "comparison": ">",
+        "threshold": 0.5
+      }
+    ],
+    "notice": "Учебная модель на искусственных карточках. Метки заданы генератором; качество на реальных участках не измерялось. Результат требует проверки человеком."
+  },
+  {
+    "card_id": "synthetic-001401",
+    "model_status": "synthetic_demo",
+    "model_version": "synthetic-warehouse/1.0.0",
+    "demo_verdict": "insufficient_data",
+    "demo_verdict_label": "Недостаточно данных",
+    "requires_review": true,
+    "class_shares": {
+      "no_obstacles_found": 0.0,
+      "conditional": 0.0,
+      "obstacle_found": 0.0,
+      "insufficient_data": 1.0
+    },
+    "scores_meaning": "Доли учебных примеров в листе дерева, не вероятность юридического исхода",
+    "decision_path": [
+      {
+        "feature": "city_rules=prohibited",
+        "value": 0.0,
+        "comparison": "<=",
+        "threshold": 0.5
+      },
+      {
+        "feature": "restrictions=prohibition",
+        "value": 0.0,
+        "comparison": "<=",
+        "threshold": 0.5
+      },
+      {
+        "feature": "missing_count",
+        "value": 1.0,
+        "comparison": ">",
+        "threshold": 0.5
+      }
+    ],
+    "notice": "Учебная модель на искусственных карточках. Метки заданы генератором; качество на реальных участках не измерялось. Результат требует проверки человеком."
+  }
+]

@@ -1,0 +1,554 @@
+{
+  "format_version": "synthetic-warehouse/1.0.0",
+  "model_status": "synthetic_demo",
+  "algorithm": "CART / Gini",
+  "feature_names": [
+    "permitted_use=warehouse",
+    "permitted_use=other",
+    "permitted_use=unknown",
+    "city_rules=allowed",
+    "city_rules=conditional",
+    "city_rules=prohibited",
+    "city_rules=unknown",
+    "restrictions=none",
+    "restrictions=conditions",
+    "restrictions=prohibition",
+    "restrictions=unknown",
+    "krt_stage=absent",
+    "krt_stage=planned",
+    "krt_stage=active",
+    "krt_stage=unknown",
+    "height_ratio",
+    "coverage_ratio",
+    "missing_count",
+    "conflict_count",
+    "stale_count",
+    "intersection_calculated",
+    "source_reviewed",
+    "area_m2"
+  ],
+  "classes": [
+    "no_obstacles_found",
+    "conditional",
+    "obstacle_found",
+    "insufficient_data"
+  ],
+  "training": {
+    "seed": 42,
+    "max_depth": 10,
+    "min_leaf": 4,
+    "dataset_sha256": "95645b94f77295c6ff105adc38bbb81dd897dd97ac821f1a9aef7c4d8c71f34a",
+    "training_cards": 3200,
+    "test_cards": 800,
+    "training_groups": 1600,
+    "test_groups": 400,
+    "split": "80/20 stratified by class, grouped by features excluding nuisance area",
+    "training_class_counts": {
+      "no_obstacles_found": 800,
+      "conditional": 800,
+      "obstacle_found": 800,
+      "insufficient_data": 800
+    },
+    "test_class_counts": {
+      "no_obstacles_found": 200,
+      "conditional": 200,
+      "obstacle_found": 200,
+      "insufficient_data": 200
+    }
+  },
+  "tree": {
+    "counts": [
+      800,
+      800,
+      800,
+      800
+    ],
+    "feature": 5,
+    "threshold": 0.5,
+    "left": {
+      "counts": [
+        800,
+        800,
+        374,
+        794
+      ],
+      "feature": 9,
+      "threshold": 0.5,
+      "left": {
+        "counts": [
+          800,
+          800,
+          0,
+          784
+        ],
+        "feature": 17,
+        "threshold": 0.5,
+        "left": {
+          "counts": [
+            800,
+            800,
+            0,
+            556
+          ],
+          "feature": 19,
+          "threshold": 0.5,
+          "left": {
+            "counts": [
+              800,
+              800,
+              0,
+              394
+            ],
+            "feature": 3,
+            "threshold": 0.5,
+            "left": {
+              "counts": [
+                0,
+                298,
+                0,
+                166
+              ],
+              "feature": 4,
+              "threshold": 0.5,
+              "left": {
+                "counts": [
+                  0,
+                  0,
+                  0,
+                  64
+                ]
+              },
+              "right": {
+                "counts": [
+                  0,
+                  298,
+                  0,
+                  102
+                ],
+                "feature": 18,
+                "threshold": 0.5,
+                "left": {
+                  "counts": [
+                    0,
+                    298,
+                    0,
+                    68
+                  ],
+                  "feature": 20,
+                  "threshold": 0.5,
+                  "left": {
+                    "counts": [
+                      0,
+                      0,
+                      0,
+                      22
+                    ]
+                  },
+                  "right": {
+                    "counts": [
+                      0,
+                      298,
+                      0,
+                      46
+                    ],
+                    "feature": 2,
+                    "threshold": 0.5,
+                    "left": {
+                      "counts": [
+                        0,
+                        298,
+                        0,
+                        26
+                      ],
+                      "feature": 14,
+                      "threshold": 0.5,
+                      "left": {
+                        "counts": [
+                          0,
+                          298,
+                          0,
+                          14
+                        ]
+                      },
+                      "right": {
+                        "counts": [
+                          0,
+                          0,
+                          0,
+                          12
+                        ]
+                      }
+                    },
+                    "right": {
+                      "counts": [
+                        0,
+                        0,
+                        0,
+                        20
+                      ]
+                    }
+                  }
+                },
+                "right": {
+                  "counts": [
+                    0,
+                    0,
+                    0,
+                    34
+                  ]
+                }
+              }
+            },
+            "right": {
+              "counts": [
+                800,
+                502,
+                0,
+                228
+              ],
+              "feature": 11,
+              "threshold": 0.5,
+              "left": {
+                "counts": [
+                  0,
+                  208,
+                  0,
+                  82
+                ],
+                "feature": 14,
+                "threshold": 0.5,
+                "left": {
+                  "counts": [
+                    0,
+                    208,
+                    0,
+                    48
+                  ],
+                  "feature": 18,
+                  "threshold": 0.5,
+                  "left": {
+                    "counts": [
+                      0,
+                      208,
+                      0,
+                      30
+                    ],
+                    "feature": 10,
+                    "threshold": 0.5,
+                    "left": {
+                      "counts": [
+                        0,
+                        208,
+                        0,
+                        22
+                      ],
+                      "feature": 20,
+                      "threshold": 0.5,
+                      "left": {
+                        "counts": [
+                          0,
+                          0,
+                          0,
+                          8
+                        ]
+                      },
+                      "right": {
+                        "counts": [
+                          0,
+                          208,
+                          0,
+                          14
+                        ]
+                      }
+                    },
+                    "right": {
+                      "counts": [
+                        0,
+                        0,
+                        0,
+                        8
+                      ]
+                    }
+                  },
+                  "right": {
+                    "counts": [
+                      0,
+                      0,
+                      0,
+                      18
+                    ]
+                  }
+                },
+                "right": {
+                  "counts": [
+                    0,
+                    0,
+                    0,
+                    34
+                  ]
+                }
+              },
+              "right": {
+                "counts": [
+                  800,
+                  294,
+                  0,
+                  146
+                ],
+                "feature": 7,
+                "threshold": 0.5,
+                "left": {
+                  "counts": [
+                    0,
+                    144,
+                    0,
+                    60
+                  ],
+                  "feature": 8,
+                  "threshold": 0.5,
+                  "left": {
+                    "counts": [
+                      0,
+                      0,
+                      0,
+                      38
+                    ]
+                  },
+                  "right": {
+                    "counts": [
+                      0,
+                      144,
+                      0,
+                      22
+                    ],
+                    "feature": 20,
+                    "threshold": 0.5,
+                    "left": {
+                      "counts": [
+                        0,
+                        0,
+                        0,
+                        10
+                      ]
+                    },
+                    "right": {
+                      "counts": [
+                        0,
+                        144,
+                        0,
+                        12
+                      ],
+                      "feature": 18,
+                      "threshold": 0.5,
+                      "left": {
+                        "counts": [
+                          0,
+                          144,
+                          0,
+                          6
+                        ]
+                      },
+                      "right": {
+                        "counts": [
+                          0,
+                          0,
+                          0,
+                          6
+                        ]
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "counts": [
+                    800,
+                    150,
+                    0,
+                    86
+                  ],
+                  "feature": 0,
+                  "threshold": 0.5,
+                  "left": {
+                    "counts": [
+                      0,
+                      68,
+                      0,
+                      40
+                    ],
+                    "feature": 1,
+                    "threshold": 0.5,
+                    "left": {
+                      "counts": [
+                        0,
+                        0,
+                        0,
+                        30
+                      ]
+                    },
+                    "right": {
+                      "counts": [
+                        0,
+                        68,
+                        0,
+                        10
+                      ],
+                      "feature": 18,
+                      "threshold": 0.5,
+                      "left": {
+                        "counts": [
+                          0,
+                          68,
+                          0,
+                          6
+                        ]
+                      },
+                      "right": {
+                        "counts": [
+                          0,
+                          0,
+                          0,
+                          4
+                        ]
+                      }
+                    }
+                  },
+                  "right": {
+                    "counts": [
+                      800,
+                      82,
+                      0,
+                      46
+                    ],
+                    "feature": 16,
+                    "threshold": 1.001,
+                    "left": {
+                      "counts": [
+                        800,
+                        34,
+                        0,
+                        42
+                      ],
+                      "feature": 15,
+                      "threshold": 0.9989999999999999,
+                      "left": {
+                        "counts": [
+                          800,
+                          0,
+                          0,
+                          30
+                        ]
+                      },
+                      "right": {
+                        "counts": [
+                          0,
+                          34,
+                          0,
+                          12
+                        ]
+                      }
+                    },
+                    "right": {
+                      "counts": [
+                        0,
+                        48,
+                        0,
+                        4
+                      ],
+                      "feature": 18,
+                      "threshold": 0.5,
+                      "left": {
+                        "counts": [
+                          0,
+                          48,
+                          0,
+                          0
+                        ]
+                      },
+                      "right": {
+                        "counts": [
+                          0,
+                          0,
+                          0,
+                          4
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "right": {
+            "counts": [
+              0,
+              0,
+              0,
+              162
+            ]
+          }
+        },
+        "right": {
+          "counts": [
+            0,
+            0,
+            0,
+            228
+          ]
+        }
+      },
+      "right": {
+        "counts": [
+          0,
+          0,
+          374,
+          10
+        ],
+        "feature": 21,
+        "threshold": 0.5,
+        "left": {
+          "counts": [
+            0,
+            0,
+            0,
+            10
+          ]
+        },
+        "right": {
+          "counts": [
+            0,
+            0,
+            374,
+            0
+          ]
+        }
+      }
+    },
+    "right": {
+      "counts": [
+        0,
+        0,
+        426,
+        6
+      ],
+      "feature": 21,
+      "threshold": 0.5,
+      "left": {
+        "counts": [
+          0,
+          0,
+          0,
+          6
+        ]
+      },
+      "right": {
+        "counts": [
+          0,
+          0,
+          426,
+          0
+        ]
+      }
+    }
+  },
+  "notice": "Учебная модель на искусственных карточках. Метки заданы генератором; качество на реальных участках не измерялось. Результат требует проверки человеком."
+}
